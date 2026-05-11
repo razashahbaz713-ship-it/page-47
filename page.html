@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ami!</title>
+    <style>
+        :root {
+            --bakery-cream: #fff9f0;
+            --flour-white: #ffffff;
+            --sugar-pink: #ffb7b2;
+            --chocolate-brown: #5d4037;
+            --wheat-gold: #e1ad01;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bakery-cream);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--chocolate-brown);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* --- REVEAL SCREEN --- */
+        #reveal-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--sugar-pink);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s ease-out, visibility 1s;
+        }
+
+        #reveal-screen h2 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+        }
+
+        .open-btn {
+            background-color: white;
+            color: var(--sugar-pink);
+            border: none;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .open-btn:hover {
+            transform: scale(1.1);
+            background-color: var(--bakery-cream);
+        }
+
+        /* --- MAIN CONTENT (Initially Hidden) --- */
+        #main-content {
+            opacity: 0;
+            transition: opacity 1.5s ease-in;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Animated Background */
+        .bg-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.2;
+            animation: float 10s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-10vh) rotate(360deg); }
+        }
+
+        .container {
+            text-align: center;
+            padding: 50px 20px;
+            max-width: 900px;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 3.5rem);
+            margin-bottom: 10px;
+            font-family: 'Georgia', serif;
+            color: var(--chocolate-brown);
+            text-shadow: 2px 2px var(--sugar-pink);
+        }
+
+        .subtitle {
+            font-style: italic;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .polaroid-gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .polaroid-frame {
+            background: white;
+            padding: 15px 15px 60px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-block;
+            border: 1px solid #ddd;
+            max-width: 320px;
+        }
+
+        .frame-1 { transform: rotate(-4deg); }
+        .frame-2 { transform: rotate(3deg); }
+
+        .polaroid-frame:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            z-index: 10;
+        }
+
+        .polaroid-frame img {
+            width: 100%;
+            height: 350px;
+            object-fit: contain;
+            background-color: #fff;
+            display: block;
+        }
+
+        .caption {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 1.8rem;
+            margin-top: 15px;
+            color: #333;
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 50px;
+            border: 2px dashed var(--sugar-pink);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .music-btn {
+            background-color: var(--sugar-pink);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. The Reveal Screen -->
+    <div id="reveal-screen">
+        <h2>A Special Surprise for Ami...</h2>
+        <button class="open-btn" onclick="revealGift()">🎁 Open Your Gift</button>
+    </div>
+
+    <!-- 2. The Main Page Content -->
+    <div id="main-content">
+        <div class="bg-elements" id="bg-elements"></div>
+
+        <div class="container">
+            <h1>Happy Birthday, Ami! 🎂</h1>
+            <p class="subtitle">To the world's best home baker, who makes life sweet 🧁✨</p>
+
+            <div class="polaroid-gallery">
+                <div class="polaroid-frame frame-1">
+                    <img src="123 (2).jpeg" alt="Ami's Photo 1">
+                    <div class="caption">Happy Birthday Ami ❤️</div>
+                </div>
+
+                <div class="polaroid-frame frame-2">
+                    <img src="123 (1).jpeg" alt="Ami's Photo 2">
+                    <div class="caption">Best Baker 🍰</div>
+                </div>
+            </div>
+
+            <div class="message-card">
+                <h2>Made with Love 👩‍🍳💖</h2>
+                <p>
+                    Happy Birthday Ami! 🥳 Wish You Many Many Returns Of The Day. ✨ Allah Apko Lambi Sehat Wali Zindagi Ata Farmaye Or Apka Saya Humaray Saro Pr Hmaesha Qaim Rahay Ameen! 🤲😇<br><br>
+                    "JUNGLE MAY MANGAL TERAY HI DUM SAY SB NAY SHOR MACHAYA HAI SLGIRAH KA DIN AYA HAI" 🎶🎈<br>
+                    Saligirah Muabrak Ho Amii! 🎊🍰🎁
+                </p>
+            </div>
+
+            <button class="music-btn" id="musicBtn" onclick="toggleMusic()">⏸ Pause Music</button>
+            
+            <audio id="birthdaySong" loop>
+                <source src="22.webm" type="audio/webm">
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        const song = document.getElementById('birthdaySong');
+        const revealScreen = document.getElementById('reveal-screen');
+        const mainContent = document.getElementById('main-content');
+        const musicBtn = document.getElementById('musicBtn');
+        let isPlaying = false;
+
+        // --- FUNCTION TO REVEAL THE PAGE AND START MUSIC ---
+        function revealGift() {
+            // Hide the reveal screen
+            revealScreen.style.opacity = '0';
+            setTimeout(() => {
+                revealScreen.style.visibility = 'hidden';
+            }, 1000);
+
+            // Show main content
+            mainContent.style.opacity = '1';
+
+            // Start Music automatically
+            song.play().then(() => {
+                isPlaying = true;
+            }).catch(e => {
+                console.log("Autoplay blocked, user must click manual play button.");
+                isPlaying = false;
+                musicBtn.innerText = "🎵 Play Birthday Song";
+            });
+        }
+
+        // Manual toggle logic
+        function toggleMusic() {
+            if (isPlaying) {
+                song.pause();
+                musicBtn.innerText = "🎵 Play Birthday Song";
+            } else {
+                song.play();
+                musicBtn.innerText = "⏸ Pause Music";
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Floating icons script
+        const icons = ['🧁', '🍰', '👩‍🍳', '🥖', '✨', '🍪', '🥣', '🍩', '💖'];
+        const bgContainer = document.getElementById('bg-elements');
+
+        for (let i = 0; i < 25; i++) {
+            const icon = document.createElement('div');
+            icon.className = 'floating-icon';
+            icon.innerText = icons[Math.floor(Math.random() * icons.length)];
+            icon.style.left = Math.random() * 100 + 'vw';
+            icon.style.animationDelay = Math.random() * 5 + 's';
+            icon.style.animationDuration = (Math.random() * 5 + 7) + 's';
+            bgContainer.appendChild(icon);
+        }
+
+        // Sparkle click effect
+        document.addEventListener('click', (e) => {
+            const star = document.createElement('div');
+            star.innerText = '✨';
+            star.style.position = 'fixed';
+            star.style.left = e.clientX + 'px';
+            star.style.top = e.clientY + 'px'; 
+            star.style.pointerEvents = 'none';
+            star.style.zIndex = '1000';
+            star.style.transition = '2s';
+            document.body.appendChild(star);
+            
+            setTimeout(() => {
+                star.style.transform = `translateY(-100px) scale(2)`;
+                star.style.opacity = '0';
+            }, 10);
+            
+            setTimeout(() => star.remove(), 2000);
+        });
+    </script>
+</body>
+</html>
